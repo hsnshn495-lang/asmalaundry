@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASMA Laundry — #HappyLaundry | Bersih, Rapi, Wangi &amp; Tepat Waktu</title>
+  <meta name="description" content="ASMA Laundry — Layanan laundry kiloan, satuan, express, dan antar-jemput terpercaya. Bersih, rapi, wangi, dan tepat waktu." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav id="mainNavbar" class="navbar navbar-expand-lg navbar-asma fixed-top py-2">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-dark" href="#beranda">
+        <span class="brand-mark"><i class="bi bi-droplet-fill"></i></span>
+        <span>
+          <span class="d-block lh-1 fs-5 fw-800 text-dark">ASMA Laundry</span>
+          <small class="text-primary fw-semibold" style="font-size: 0.72rem;">#HappyLaundry</small>
+        </span>
+      </a>
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarContent">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="#harga">Daftar Harga</a></li>
+          <li class="nav-item"><a class="nav-link" href="#kalkulator">Kalkulator</a></li>
+          <li class="nav-item"><a class="nav-link" href="#booking">Booking Online</a></li>
+          <li class="nav-item"><a class="nav-link" href="#tracking">Lacak Status</a></li>
+          <li class="nav-item"><a class="nav-link" href="#loyalty">Loyalty &amp; S&amp;K</a></li>
+        </ul>
+        <div class="d-flex gap-2">
+          <a href="#booking" class="btn btn-asma-primary btn-sm px-3 py-2">
+            <i class="bi bi-bag-check me-1"></i> Pesan Sekarang
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 1. Hero Section & Official Business Info -->
+  <header id="beranda" class="hero-section">
+    <div class="container">
+      <div class="row align-items-center g-4 g-lg-5">
+        <div class="col-lg-7">
+          <span class="badge-hashtag mb-3">
+            <i class="bi bi-stars"></i> #HappyLaundry — Bersih, Rapi, Wangi &amp; Tepat Waktu
+          </span>
+          <h1 class="display-5 hero-title mb-3">
+            Solusi Laundry Modern untuk Keluarga &amp; Aktivitas <span class="hero-highlight">Tanpa Ribet</span>
+          </h1>
+          <p class="lead text-secondary mb-4">
+            Serahkan cucian harian, jas, bedcover, hingga karpet Anda kepada <strong>ASMA Laundry</strong>. Proses higienis, pewangi premium tahan lama, serta layanan antar-jemput tepat waktu.
+          </p>
+
+          <div class="d-flex flex-wrap gap-3 mb-4">
+            <a href="#booking" class="btn btn-asma-primary btn-lg">
+              <i class="bi bi-calendar2-check me-2"></i>Pesan Sekarang
+            </a>
+            <a href="#kalkulator" class="btn btn-asma-outline btn-lg">
+              <i class="bi bi-calculator me-2"></i>Hitung Estimasi Harga
+            </a>
+          </div>
+
+          <div class="row g-2 g-sm-3">
+            <div class="col-sm-4">
+              <div class="trust-pill">
+                <i class="bi bi-truck"></i>
+                <span>Gratis Antar-Jemput*</span>
+              </div>
+            </div>
+            <div class="col-sm-4">
+              <div class="trust-pill">
+                <i class="bi bi-lightning-charge"></i>
+                <span>Tersedia Super Express</span>
+              </div>
+            </div>
+            <div class="col-sm-4">
+              <div class="trust-pill">
+                <i class="bi bi-award"></i>
+                <span>Cuci 5x Gratis 1 Kg</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Official Operating Hours & Location Card -->
+        <div class="col-lg-5">
+          <div class="info-card">
+            <div class="info-card-header d-flex justify-content-between align-items-center">
+              <div>
+                <h2 class="h5 fw-bold mb-1">Informasi Operasional &amp; Lokasi</h2>
+                <p class="small mb-0 opacity-75">ASMA Laundry — Outlet Resmi</p>
+              </div>
+              <span class="badge bg-info text-dark fw-bold px-3 py-2 rounded-pill">Buka Setiap Hari</span>
+            </div>
+            <div class="p-4">
+              <h3 class="h6 fw-bold text-dark mb-2">
+                <i class="bi bi-clock-history text-primary me-2"></i>Jam Operasional Resmi
+              </h3>
+              <div class="d-flex flex-column gap-2 mb-3">
+                <div class="hours-row">
+                  <span class="fw-semibold text-dark">Senin – Jumat</span>
+                  <span class="badge bg-primary-subtle text-primary-emphasis fw-bold px-3 py-2">07.00 – 20.00 WIB</span>
+                </div>
+                <div class="hours-row">
+                  <span class="fw-semibold text-dark">Sabtu – Minggu</span>
+                  <span class="badge bg-primary-subtle text-primary-emphasis fw-bold px-3 py-2">09.00 – 20.00 WIB</span>
+                </div>
+              </div>
+
+              <div class="alert alert-info py-2 px-3 small mb-3 border-0 bg-info-subtle text-dark">
+                <i class="bi bi-truck me-1 text-primary"></i>
+                <strong>Jam Antar-Jemput:</strong> 16.00 – 19.30 WIB <em>(Kecuali layanan Express)</em>
+              </div>
+
+              <h3 class="h6 fw-bold text-dark mb-2">
+                <i class="bi bi-geo-alt-fill text-danger me-2"></i>Lokasi Toko &amp; Petunjuk Arah
+              </h3>
+              <div class="map-frame-wrapper mb-3">
+                <iframe
+                  title="Peta Lokasi ASMA Laundry"
+                  src="https://maps.google.com/maps?q=ASMA%20Laundry&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+              </div>
+
+              <div class="d-grid gap-2 d-sm-flex">
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=ASMA+Laundry"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-asma-outline flex-fill btn-sm py-2">
+                  <i class="bi bi-map me-1"></i> Petunjuk Arah Google Maps
+                </a>
+                <a
+                  href="https://wa.me/62895617210609?text=Halo%20ASMA%20Laundry%2C%20saya%20ingin%20tanya%20lokasi%20dan%20layanan%20laundry."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-success flex-fill btn-sm py-2 fw-bold">
+                  <i class="bi bi-whatsapp me-1"></i> Chat WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2A. Price List Section -->
+  <section id="harga" class="py-5">
+    <div class="container py-2">
+      <div class="text-center mb-5">
+        <span class="section-eyebrow">Daftar Harga Resmi</span>
+        <h2 class="section-title display-6 mb-2">Transparan, Terjangkau &amp; Berkualitas</h2>
+        <p class="text-secondary mx-auto" style="max-width: 640px;">
+          Pilih paket sesuai kebutuhan Anda—mulai dari layanan kiloan ekonomis hingga perawatan satuan spesial.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <!-- Kiloan Reguler -->
+        <div class="col-md-6 col-lg-4">
+          <div class="price-card">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <span class="badge bg-info-subtle text-primary-emphasis fw-bold px-3 py-2 rounded-pill">Kiloan • Min. 3 Kg/nota</span>
+              <i class="bi bi-basket2 fs-4 text-primary"></i>
+            </div>
+            <h3 class="h5 fw-bold mb-1">Paket Reguler</h3>
+            <p class="small text-secondary mb-3">Estimasi selesai <strong>3–4 Hari</strong></p>
+            <div class="price-item-row">
+              <div>
+                <div class="fw-semibold">Cuci + Setrika</div>
+                <small class="text-muted">Cuci bersih, wangi &amp; setrika uap rapi</small>
+              </div>
+              <span class="price-amount">Rp 7.000<small class="fw-normal text-muted">/kg</small></span>
+            </div>
+            <div class="price-item-row">
+              <div>
+                <div class="fw-semibold">Cuci Lipat / Setrika Saja</div>
+                <small class="text-muted">Lipat rapi atau jasa setrika saja</small>
+              </div>
+              <span class="price-amount">Rp 6.000<small class="fw-normal text-muted">/kg</small></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kiloan Express -->
+        <div class="col-md-6 col-lg-4">
+          <div class="price-card featured">
+            <span class="price-badge-top"><i class="bi bi-lightning-fill me-1"></i>Populer</span>
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <span class="badge bg-primary-subtle text-primary fw-bold px-3 py-2 rounded-pill">Kiloan • Min. 3 Kg/nota</span>
+              <i class="bi bi-speedometer2 fs-4 text-primary"></i>
+            </div>
+            <h3 class="h5 fw-bold mb-1">Paket Express (24 Jam)</h3>
+            <p class="small text-secondary mb-3">Selesai dalam <strong>24 Jam</strong> • Wajib bayar di muka</p>
+            <div class="price-item-row">
+              <div>
+                <div class="fw-semibold">Cuci + Setrika</div>
+                <small class="text-muted">Prioritas proses 24 jam</small>
+              </div>
+              <span class="price-amount">Rp 11.000<small class="fw-normal text-muted">/kg</small></span>
+            </div>
+            <div class="price-item-row">
+              <div>
+                <div class="fw-semibold">Cuci Lipat / Setrika Saja</div>
+                <small class="text-muted">Prioritas proses 24 jam</small>
+              </div>
+              <span class="price-amount">Rp 10.000<small class="fw-normal text-muted">/kg</small></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kiloan Super Express -->
+        <div class="col-md-6 col-lg-4">
+          <div class="price-card">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <span class="badge bg-warning-subtle text-warning-emphasis fw-bold px-3 py-2 rounded-pill">Kiloan • Min. 3 Kg/nota</span>
+              <i class="bi bi-rocket-takeoff fs-4 text-warning"></i>
+            </div>
+            <h3 class="h5 fw-bold mb-1">Super Express (Kilat)</h3>
+            <p class="small text-secondary mb-3">Pengerjaan <strong>Kilat</strong> • Wajib bayar di muka</p>
+            <div class="price-item-row">
+              <div>
+                <div class="fw-semibold">Cuci + Setrika</div>
+                <small class="text-muted">Ekspres maksimal siap pakai</small>
+              </div>
+              <span class="price-amount">Rp 14.000<small class="fw-normal text-muted">/kg</small></span>
+            </div>
+            <div class="price-item-row">
+              <div>
+                <div class="fw-semibold">Cuci Lipat / Setrika Saja</div>
+                <small class="text-muted">Ekspres maksimal siap pakai</small>
+              </div>
+              <span class="price-amount">Rp 13.000<small class="fw-normal text-muted">/kg</small></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Layanan Satuan -->
+        <div class="col-lg-7">
+          <div class="price-card">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <h3 class="h5 fw-bold mb-0"><i class="bi bi-suit-spade text-primary me-2"></i>Layanan Satuan (Per Item)</h3>
+              <span class="badge bg-light text-dark border">Perawatan Khusus</span>
+            </div>
+            <div class="row g-2">
+              <div class="col-sm-6">
+                <div class="price-item-row">
+                  <span class="fw-semibold">Jas / Almamater</span>
+                  <span class="price-amount">mulai Rp 25.000<small class="fw-normal text-muted">/pcs</small></span>
+                </div>
+                <div class="price-item-row">
+                  <span class="fw-semibold">Bedcover</span>
+                  <span class="price-amount">mulai Rp 20.000<small class="fw-normal text-muted">/pcs</small></span>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="price-item-row">
+                  <span class="fw-semibold">Seprei / Bantal / Selimut / Jaket</span>
+                  <span class="price-amount">mulai Rp 15.000<small class="fw-normal text-muted">/pcs</small></span>
+                </div>
+                <div class="price-item-row">
+                  <span class="fw-semibold">Karpet</span>
+                  <span class="price-amount">mulai Rp 55.000<small class="fw-normal text-muted">/pcs</small></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Optional Add-ons -->
+        <div class="col-lg-5">
+          <div class="price-card">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <h3 class="h5 fw-bold mb-0"><i class="bi bi-plus-circle text-primary me-2"></i>Layanan Tambahan (Add-ons)</h3>
+              <span class="badge bg-light text-dark border">Opsional</span>
+            </div>
+            <div class="price-item-row">
+              <div>
+                <div class="fw-semibold">Packing Plastik</div>
+                <small class="text-muted">Kemasan plastik pelindung anti debu &amp; lembap</small>
+              </div>
+              <span class="price-amount">Rp 1.000 – Rp 2.000</span>
+            </div>
+            <div class="price-item-row">
+              <div>
+                <div class="fw-semibold">Extra Care</div>
+                <small class="text-muted">Penghilang noda membandel / perawatan ekstra</small>
+              </div>
+              <span class="price-amount">Rp 5.000 – Rp 15.000<small class="fw-normal text-muted">/pc</small></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2B. Interactive Price Calculator -->
+  <section id="kalkulator" class="section-soft py-5">
+    <div class="container py-2">
+      <div class="text-center mb-4">
+        <span class="section-eyebrow">Simulasi Biaya Otomatis</span>
+        <h2 class="section-title display-6 mb-2">Hitung Estimasi Harga</h2>
+        <p class="text-secondary">Cek perkiraan biaya cucian Anda secara instan dan langsung lanjutkan ke pemesanan.</p>
+      </div>
+
+      <div class="surface-card p-4 p-lg-5">
+        <div class="row g-4 align-items-stretch">
+          <div class="col-lg-7">
+            <div class="row g-3">
+              <div class="col-md-8">
+                <label for="calcService" class="form-label fw-bold">Pilih Kategori &amp; Paket Layanan</label>
+                <select id="calcService" class="form-select">
+                  <optgroup label="Layanan Kiloan (Min. 3 Kg/nota)">
+                    <option value="kiloan-reguler-cs">Reguler (3–4 Hari) — Cuci + Setrika (Rp 7.000/kg)</option>
+                    <option value="kiloan-reguler-cl">Reguler (3–4 Hari) — Cuci Lipat / Setrika Saja (Rp 6.000/kg)</option>
+                    <option value="kiloan-express-cs">Express (24 Jam) — Cuci + Setrika (Rp 11.000/kg)</option>
+                    <option value="kiloan-express-cl">Express (24 Jam) — Cuci Lipat / Setrika Saja (Rp 10.000/kg)</option>
+                    <option value="kiloan-super-cs">Super Express (Kilat) — Cuci + Setrika (Rp 14.000/kg)</option>
+                    <option value="kiloan-super-cl">Super Express (Kilat) — Cuci Lipat / Setrika Saja (Rp 13.000/kg)</option>
+                  </optgroup>
+                  <optgroup label="Layanan Satuan (Per Item)">
+                    <option value="satuan-jas">Jas / Almamater (mulai Rp 25.000/pcs)</option>
+                    <option value="satuan-bedcover">Bedcover (mulai Rp 20.000/pcs)</option>
+                    <option value="satuan-seprei">Seprei / Bantal / Selimut / Jaket (mulai Rp 15.000/pcs)</option>
+                    <option value="satuan-karpet">Karpet (mulai Rp 55.000/pcs)</option>
+                  </optgroup>
+                </select>
+              </div>
+
+              <div class="col-md-4">
+                <label for="calcQty" class="form-label fw-bold" id="calcQtyLabel">Berat (Kg)</label>
+                <div class="input-group">
+                  <input type="number" id="calcQty" class="form-control" value="4" min="1" step="0.5" />
+                  <span class="input-group-text bg-light fw-bold" id="calcQtyUnit">kg</span>
+                </div>
+              </div>
+
+              <!-- Minimum 3kg Warning -->
+              <div class="col-12 d-none" id="calcMinWarning">
+                <div class="alert alert-warning d-flex align-items-center gap-2 py-2 px-3 mb-0 small">
+                  <i class="bi bi-exclamation-triangle-fill fs-5"></i>
+                  <div>
+                    <strong>Ketentuan Minimal Kiloan:</strong> Layanan Kiloan berlaku minimal <strong>3 Kg/nota</strong>. Estimasi otomatis dihitung berdasarkan minimum <strong>3 Kg</strong>.
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label fw-bold mb-2">Pilih Add-ons (Opsional)</label>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <div class="addon-tile" id="calcPackingTile">
+                      <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="calcPackingCheck" />
+                        <label class="form-check-label fw-bold d-block" for="calcPackingCheck">
+                          Packing Plastik
+                        </label>
+                      </div>
+                      <small class="text-muted d-block mb-2">Rp 1.000 – Rp 2.000</small>
+                      <select id="calcPackingTier" class="form-select form-select-sm" disabled>
+                        <option value="1000">Standar (Rp 1.000)</option>
+                        <option value="2000" selected>Besar / Tebal (Rp 2.000)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <div class="addon-tile" id="calcExtraTile">
+                      <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="calcExtraCheck" />
+                        <label class="form-check-label fw-bold d-block" for="calcExtraCheck">
+                          Extra Care (Per Item)
+                        </label>
+                      </div>
+                      <small class="text-muted d-block mb-2">Rp 5.000 – Rp 15.000/pc</small>
+                      <div class="row g-2">
+                        <div class="col-7">
+                          <select id="calcExtraTier" class="form-select form-select-sm" disabled>
+                            <option value="5000">Rp 5.000/pc</option>
+                            <option value="10000">Rp 10.000/pc</option>
+                            <option value="15000">Rp 15.000/pc</option>
+                          </select>
+                        </div>
+                        <div class="col-5">
+                          <input type="number" id="calcExtraQty" class="form-control form-control-sm" value="1" min="1" max="50" disabled title="Jumlah item Extra Care" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Calculator Summary -->
+          <div class="col-lg-5">
+            <div class="summary-box h-100 d-flex flex-column justify-content-between">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <span class="badge bg-info text-dark fw-bold px-3 py-2 rounded-pill">Ringkasan Estimasi</span>
+                  <span class="small opacity-75" id="calcDurationBadge">3–4 Hari</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2 small">
+                  <span class="opacity-75">Layanan</span>
+                  <span class="fw-semibold text-end" id="calcSummaryService">Reguler Cuci + Setrika</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2 small">
+                  <span class="opacity-75">Biaya Dasar (<span id="calcEffectiveQtyText">4 kg</span>)</span>
+                  <span class="fw-semibold" id="calcBaseCost">Rp 28.000</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2 small">
+                  <span class="opacity-75">Add-ons</span>
+                  <span class="fw-semibold" id="calcAddonsCost">Rp 0</span>
+                </div>
+                <div class="summary-divider"></div>
+                <div class="d-flex justify-content-between align-items-end">
+                  <div>
+                    <small class="d-block opacity-75">Estimasi Total</small>
+                    <small class="text-info" style="font-size: 0.75rem;">Belum termasuk ongkir/promo</small>
+                  </div>
+                  <div class="fs-2 fw-800 text-info" id="calcTotalCost">Rp 28.000</div>
+                </div>
+              </div>
+
+              <button type="button" id="btnUseEstimate" class="btn btn-info text-dark fw-bold w-100 py-3 mt-4 rounded-3">
+                <i class="bi bi-arrow-down-circle-fill me-2"></i>Gunakan Estimasi Ini untuk Booking
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Online Booking & Pickup/Delivery Scheduler -->
+  <section id="booking" class="py-5">
+    <div class="container py-2">
+      <div class="text-center mb-4">
+        <span class="section-eyebrow">Sistem Booking &amp; Order Online</span>
+        <h2 class="section-title display-6 mb-2">Pesan Antar-Jemput Laundry Sekarang</h2>
+        <p class="text-secondary">Jadwalkan penjemputan cucian dengan perhitungan ongkir pintar &amp; pembayaran instan.</p>
+      </div>
+
+      <form id="bookingForm" class="surface-card p-4 p-lg-5" novalidate>
+        <div class="row g-4">
+          <!-- Left Form Fields -->
+          <div class="col-lg-7">
+            <h3 class="h5 fw-bold mb-3"><i class="bi bi-person-lines-fill text-primary me-2"></i>Data Pelanggan &amp; Pesanan</h3>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="bookName" class="form-label fw-semibold">Nama Lengkap <span class="text-danger">*</span></label>
+                <input type="text" id="bookName" class="form-control" placeholder="Contoh: Siti Aminah" required />
+              </div>
+              <div class="col-md-6">
+                <label for="bookPhone" class="form-label fw-semibold">Nomor WhatsApp <span class="text-danger">*</span></label>
+                <input type="tel" id="bookPhone" class="form-control" placeholder="Contoh: 081234567890" required />
+              </div>
+              <div class="col-12">
+                <label for="bookAddress" class="form-label fw-semibold">Alamat Penjemputan / Pengantaran <span class="text-danger">*</span></label>
+                <textarea id="bookAddress" class="form-control" rows="2" placeholder="Masukkan alamat lengkap beserta patokan..." required></textarea>
+              </div>
+
+              <div class="col-md-8">
+                <label for="bookService" class="form-label fw-semibold">Kategori &amp; Paket Layanan</label>
+                <select id="bookService" class="form-select">
+                  <optgroup label="Layanan Kiloan (Min. 3 Kg/nota)">
+                    <option value="kiloan-reguler-cs">Reguler (3–4 Hari) — Cuci + Setrika (Rp 7.000/kg)</option>
+                    <option value="kiloan-reguler-cl">Reguler (3–4 Hari) — Cuci Lipat / Setrika Saja (Rp 6.000/kg)</option>
+                    <option value="kiloan-express-cs">Express (24 Jam) — Cuci + Setrika (Rp 11.000/kg)</option>
+                    <option value="kiloan-express-cl">Express (24 Jam) — Cuci Lipat / Setrika Saja (Rp 10.000/kg)</option>
+                    <option value="kiloan-super-cs">Super Express (Kilat) — Cuci + Setrika (Rp 14.000/kg)</option>
+                    <option value="kiloan-super-cl">Super Express (Kilat) — Cuci Lipat / Setrika Saja (Rp 13.000/kg)</option>
+                  </optgroup>
+                  <optgroup label="Layanan Satuan (Per Item)">
+                    <option value="satuan-jas">Jas / Almamater (mulai Rp 25.000/pcs)</option>
+                    <option value="satuan-bedcover">Bedcover (mulai Rp 20.000/pcs)</option>
+                    <option value="satuan-seprei">Seprei / Bantal / Selimut / Jaket (mulai Rp 15.000/pcs)</option>
+                    <option value="satuan-karpet">Karpet (mulai Rp 55.000/pcs)</option>
+                  </optgroup>
+                </select>
+              </div>
+
+              <div class="col-md-4">
+                <label for="bookQty" class="form-label fw-semibold" id="bookQtyLabel">Berat (Kg)</label>
+                <div class="input-group">
+                  <input type="number" id="bookQty" class="form-control" value="4" min="1" step="0.5" required />
+                  <span class="input-group-text bg-light fw-bold" id="bookQtyUnit">kg</span>
+                </div>
+              </div>
+
+              <!-- Express Prepaid Reminder & Min 3kg Warning -->
+              <div class="col-12 d-none" id="bookMinWarning">
+                <div class="alert alert-warning py-2 px-3 small mb-0">
+                  <i class="bi bi-exclamation-triangle-fill me-1"></i>
+                  Layanan Kiloan minimal <strong>3 Kg/nota</strong>. Biaya dasar otomatis dihitung minimal <strong>3 Kg</strong>.
+                </div>
+              </div>
+
+              <div class="col-12 d-none" id="bookExpressNotice">
+                <div class="alert alert-primary py-2 px-3 small mb-0">
+                  <i class="bi bi-info-circle-fill me-1"></i>
+                  <strong>Aturan Express &amp; Super Express:</strong> Wajib melakukan <strong>pembayaran di muka</strong> melalui modal pembayaran setelah konfirmasi.
+                </div>
+              </div>
+
+              <!-- Add-ons in Booking -->
+              <div class="col-12">
+                <label class="form-label fw-semibold">Layanan Tambahan (Add-ons)</label>
+                <div class="row g-2">
+                  <div class="col-md-6">
+                    <div class="addon-tile">
+                      <div class="form-check mb-1">
+                        <input class="form-check-input" type="checkbox" id="bookPackingCheck" />
+                        <label class="form-check-label fw-semibold" for="bookPackingCheck">Packing Plastik</label>
+                      </div>
+                      <select id="bookPackingTier" class="form-select form-select-sm" disabled>
+                        <option value="1000">Standar (Rp 1.000)</option>
+                        <option value="2000" selected>Besar / Tebal (Rp 2.000)</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="addon-tile">
+                      <div class="form-check mb-1">
+                        <input class="form-check-input" type="checkbox" id="bookExtraCheck" />
+                        <label class="form-check-label fw-semibold" for="bookExtraCheck">Extra Care (Per Item)</label>
+                      </div>
+                      <div class="row g-1">
+                        <div class="col-7">
+                          <select id="bookExtraTier" class="form-select form-select-sm" disabled>
+                            <option value="5000">Rp 5.000/pc</option>
+                            <option value="10000">Rp 10.000/pc</option>
+                            <option value="15000">Rp 15.000/pc</option>
+                          </select>
+                        </div>
+                        <div class="col-5">
+                          <input type="number" id="bookExtraQty" class="form-control form-control-sm" value="1" min="1" max="50" disabled />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pickup Schedule & Distance -->
+              <div class="col-12 pt-2">
+                <h3 class="h5 fw-bold mb-2"><i class="bi bi-truck text-primary me-2"></i>Jadwal &amp; Aturan Antar-Jemput</h3>
+                <div class="alert alert-info py-2 px-3 small border-0 bg-info-subtle text-dark mb-3">
+                  <i class="bi bi-clock me-1 text-primary"></i>
+                  <strong>Jam Operasional Antar-Jemput:</strong> <code>16.00 – 19.30 WIB</code> <em>(Kecuali layanan Express)</em>.
+                  Gratis antar-jemput jika jarak <strong>&le; 2 km</strong> &amp; berat <strong>&ge; 4 kg</strong>.
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="bookDate" class="form-label fw-semibold">Tanggal Penjemputan <span class="text-danger">*</span></label>
+                <input type="date" id="bookDate" class="form-control" required />
+              </div>
+
+              <div class="col-md-6">
+                <label for="bookTimeSlot" class="form-label fw-semibold">Slot Waktu Penjemputan</label>
+                <select id="bookTimeSlot" class="form-select">
+                  <option value="16.00 – 17.30 WIB">16.00 – 17.30 WIB (Reguler)</option>
+                  <option value="17.30 – 19.30 WIB">17.30 – 19.30 WIB (Reguler)</option>
+                  <option value="Express (Fleksibel 07.00–20.00 WIB)">Express (Fleksibel — Khusus Express)</option>
+                </select>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label fw-semibold">Jarak Lokasi dari Toko ASMA Laundry</label>
+                <div class="row g-2">
+                  <div class="col-sm-6">
+                    <input type="radio" class="btn-check" name="bookDistance" id="distLte2" value="lte2" checked />
+                    <label class="distance-option-label" for="distLte2">
+                      <div class="fw-bold text-dark"><i class="bi bi-geo-alt text-primary me-1"></i> &le; 2 km dari toko</div>
+                      <small class="text-muted">Gratis ongkir jika &ge; 4 kg, atau Rp 5.000 (PP) jika &lt; 4 kg</small>
+                    </label>
+                  </div>
+                  <div class="col-sm-6">
+                    <input type="radio" class="btn-check" name="bookDistance" id="distGt2" value="gt2" />
+                    <label class="distance-option-label" for="distGt2">
+                      <div class="fw-bold text-dark"><i class="bi bi-signpost-split text-warning me-1"></i> &gt; 2 km dari toko</div>
+                      <small class="text-muted">Ongkir tambahan menyesuaikan jarak (dikonfirmasi admin)</small>
+                    </label>
+                  </div>
+                </div>
+                <div class="alert alert-secondary py-2 px-3 small mt-2 mb-0 d-none" id="gt2Note">
+                  <i class="bi bi-info-circle me-1"></i>
+                  Lokasi berada di luar radius 2 km. Estimasi ongkir tambahan akan dikonfirmasi kurir/admin ASMA Laundry via WhatsApp sebelum penjemputan.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Order Summary, Promo & Checkout -->
+          <div class="col-lg-5">
+            <div class="summary-box h-100 d-flex flex-column justify-content-between">
+              <div>
+                <h3 class="h5 fw-bold mb-3"><i class="bi bi-receipt-cutoff text-info me-2"></i>Ringkasan Tagihan</h3>
+
+                <!-- Promo Code -->
+                <div class="mb-3">
+                  <label for="promoInput" class="form-label small fw-semibold opacity-75">Kode Promo (Coba: <code class="text-info">HEMAT10</code>)</label>
+                  <div class="input-group input-group-sm">
+                    <input type="text" id="promoInput" class="form-control text-uppercase" placeholder="Masukkan kode promo" />
+                    <button type="button" id="btnApplyPromo" class="btn btn-info fw-bold text-dark">Terapkan</button>
+                  </div>
+                  <small id="promoFeedback" class="d-block mt-1"></small>
+                </div>
+
+                <!-- Loyalty Claim -->
+                <div class="form-check p-2 px-3 rounded-3 mb-3" style="background: rgba(255,255,255,0.08);">
+                  <input class="form-check-input ms-0 me-2" type="checkbox" id="claimLoyaltyCheck" />
+                  <label class="form-check-label small fw-semibold" for="claimLoyaltyCheck">
+                    Klaim Reward Member: Cuci 5 Kali Gratis 1 Kg (-Rp 7.000)
+                  </label>
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="d-flex justify-content-between small mb-2">
+                  <span class="opacity-75">Biaya Layanan (<span id="sumQtyText">4 kg</span>)</span>
+                  <span class="fw-semibold" id="sumBaseCost">Rp 28.000</span>
+                </div>
+                <div class="d-flex justify-content-between small mb-2">
+                  <span class="opacity-75">Add-ons</span>
+                  <span class="fw-semibold" id="sumAddonsCost">Rp 0</span>
+                </div>
+                <div class="d-flex justify-content-between small mb-2">
+                  <span class="opacity-75">Ongkir Antar-Jemput</span>
+                  <span class="fw-semibold" id="sumDeliveryCost">GRATIS (Rp 0)</span>
+                </div>
+                <div class="d-flex justify-content-between small mb-2 text-info d-none" id="sumPromoRow">
+                  <span>Diskon Promo (<span id="sumPromoCode">HEMAT10</span>)</span>
+                  <span class="fw-semibold" id="sumPromoDiscount">-Rp 0</span>
+                </div>
+                <div class="d-flex justify-content-between small mb-2 text-warning d-none" id="sumLoyaltyRow">
+                  <span>Reward Member (Gratis 1 Kg)</span>
+                  <span class="fw-semibold">-Rp 7.000</span>
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="fw-semibold">Total Pembayaran</span>
+                  <span class="fs-3 fw-800 text-info" id="sumGrandTotal">Rp 28.000</span>
+                </div>
+                <small class="d-block opacity-75 mb-3" id="sumPaymentRuleText">
+                  *Layanan Reguler bisa dibayar saat selesai atau langsung via pembayaran instan. Express &amp; Super Express wajib bayar di muka.
+                </small>
+              </div>
+
+              <button type="submit" id="btnConfirmPay" class="btn btn-info text-dark fw-bold w-100 py-3 rounded-3">
+                <i class="bi bi-shield-check me-2"></i>Konfirmasi &amp; Bayar
+              </button>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <!-- Latest Order Receipt Banner (Shown after successful payment simulation) -->
+      <div id="orderSuccessBanner" class="alert alert-success mt-4 d-none rounded-4 border-0 shadow-sm p-4">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+          <div>
+            <h4 class="h5 fw-bold mb-1"><i class="bi bi-check-circle-fill me-2"></i>Pesanan Berhasil Dikonfirmasi!</h4>
+            <p class="mb-0">
+              Nomor Nota Anda: <strong class="fs-5 text-dark" id="generatedReceiptCode">ASMA-202601</strong>.
+              Data tersimpan otomatis dan dapat dilacak pada menu <strong>Lacak Status Cuci</strong>.
+            </p>
+          </div>
+          <button type="button" id="btnTrackNewOrder" class="btn btn-success fw-bold px-4">
+            <i class="bi bi-search me-1"></i> Lacak Pesanan Ini
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Live Order Tracking -->
+  <section id="tracking" class="section-soft py-5">
+    <div class="container py-2">
+      <div class="text-center mb-4">
+        <span class="section-eyebrow">Pantau Real-Time</span>
+        <h2 class="section-title display-6 mb-2">Lacak Status Cuci</h2>
+        <p class="text-secondary">Masukkan Nomor Nota atau Nomor WhatsApp untuk melihat progres cucian Anda.</p>
+      </div>
+
+      <div class="surface-card p-4 p-lg-5">
+        <form id="trackingForm" class="row g-2 justify-content-center mb-3">
+          <div class="col-md-7 col-lg-6">
+            <div class="input-group input-group-lg">
+              <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-primary"></i></span>
+              <input type="text" id="trackingQuery" class="form-control border-start-0" placeholder="Contoh: ASMA-101, ASMA-102, atau 0812..." />
+            </div>
+          </div>
+          <div class="col-md-3 col-lg-2 d-grid">
+            <button type="submit" class="btn btn-asma-primary btn-lg">Lacak</button>
+          </div>
+        </form>
+
+        <div class="text-center mb-4">
+          <small class="text-muted me-2">Coba nota demo:</small>
+          <button type="button" class="btn btn-sm btn-outline-primary rounded-pill me-1 demo-track-chip" data-code="ASMA-101">ASMA-101</button>
+          <button type="button" class="btn btn-sm btn-outline-primary rounded-pill demo-track-chip" data-code="ASMA-102">ASMA-102</button>
+        </div>
+
+        <div id="trackingEmptyAlert" class="alert alert-warning d-none text-center mb-0">
+          <i class="bi bi-exclamation-circle me-1"></i> Pesanan dengan nomor nota atau nomor telepon tersebut tidak ditemukan.
+        </div>
+
+        <!-- Tracking Result Card -->
+        <div id="trackingResultCard" class="border rounded-4 p-4 bg-white">
+          <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 pb-3 border-bottom">
+            <div>
+              <div class="d-flex align-items-center gap-2 mb-1">
+                <span class="badge bg-primary px-3 py-2 rounded-pill" id="trackReceiptBadge">ASMA-101</span>
+                <span class="badge bg-info-subtle text-primary-emphasis fw-bold px-3 py-2 rounded-pill" id="trackCurrentStatusBadge">Dijemur</span>
+              </div>
+              <h3 class="h5 fw-bold mb-0" id="trackCustomerName">Rina Wulandari</h3>
+              <small class="text-muted" id="trackOrderMeta">Reguler (3–4 Hari) — Cuci + Setrika • 5 kg • QRIS</small>
+            </div>
+            <div class="text-md-end">
+              <div class="small text-muted">Total Transaksi</div>
+              <div class="h5 fw-800 text-primary mb-2" id="trackTotalAmount">Rp 37.000</div>
+              <button type="button" id="btnSimulateNextStep" class="btn btn-sm btn-outline-dark fw-semibold rounded-pill">
+                <i class="bi bi-fast-forward-circle me-1"></i> Simulasi Update Status (Demo Presentasi)
+              </button>
+            </div>
+          </div>
+
+          <!-- 5-Step Progress Tracker -->
+          <div class="tracker-steps" id="trackerStepsContainer"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Loyalty Program & Terms & Conditions -->
+  <section id="loyalty" class="py-5">
+    <div class="container py-2">
+      <div class="row g-4 align-items-start">
+        <!-- Loyalty Card -->
+        <div class="col-lg-5">
+          <span class="section-eyebrow">Program Member Setia</span>
+          <h2 class="section-title h2 mb-3">Kartu Loyalty ASMA Laundry</h2>
+          <div class="loyalty-card">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <div>
+                <span class="badge bg-info text-dark fw-bold mb-2">MEMBER CARD</span>
+                <h3 class="h4 fw-800 mb-1">Cuci 5 Kali, Gratis 1 Kg!</h3>
+                <p class="small opacity-75 mb-0">Kumpulkan 5 stempel transaksi untuk potongan gratis 1 kg (senilai Rp 7.000).</p>
+              </div>
+              <i class="bi bi-gem fs-2 text-info"></i>
+            </div>
+
+            <div class="stamp-grid my-4" id="loyaltyStampGrid"></div>
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-2 border-top border-white border-opacity-25">
+              <span class="small fw-semibold" id="loyaltyStatusText">Progres: 2 / 5 Stempel</span>
+              <div class="d-flex gap-2">
+                <button type="button" id="btnAddStampDemo" class="btn btn-sm btn-light fw-bold">+1 Stempel (Demo)</button>
+                <button type="button" id="btnResetStampDemo" class="btn btn-sm btn-outline-light">Reset</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Terms & Conditions Accordion -->
+        <div class="col-lg-7">
+          <span class="section-eyebrow">Ketentuan Layanan Resmi</span>
+          <h2 class="section-title h2 mb-3">Syarat &amp; Ketentuan Penting</h2>
+          <div class="accordion accordion-asma" id="tncAccordion">
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#tnc1" aria-expanded="true">
+                  1. Pemisahan Pakaian Mudah Luntur &amp; Barang Berharga
+                </button>
+              </h3>
+              <div id="tnc1" class="accordion-collapse collapse show" data-bs-parent="#tncAccordion">
+                <div class="accordion-body text-secondary small">
+                  Pelanggan wajib menginformasikan atau memisahkan pakaian yang mudah luntur serta memeriksa saku pakaian sebelum diserahkan. ASMA Laundry tidak bertanggung jawab atas kerusakan akibat kelunturan pakaian yang tidak diinformasikan sebelumnya atau barang berharga yang tertinggal di dalam saku.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#tnc2">
+                  2. Batas Waktu Komplain (1x24 Jam dengan Nota Asli)
+                </button>
+              </h3>
+              <div id="tnc2" class="accordion-collapse collapse" data-bs-parent="#tncAccordion">
+                <div class="accordion-body text-secondary small">
+                  Komplain terkait hasil cucian, jumlah pakaian, atau kerusakan hanya dilayani maksimal <strong>1x24 jam</strong> setelah cucian diterima/diambil dengan wajib menyertakan <strong>nota asli</strong> (atau nomor nota digital yang sah).
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#tnc3">
+                  3. Batas Pengambilan Cucian (&gt; 30 Hari)
+                </button>
+              </h3>
+              <div id="tnc3" class="accordion-collapse collapse" data-bs-parent="#tncAccordion">
+                <div class="accordion-body text-secondary small">
+                  Cucian yang telah selesai dan tidak diambil/diterima lebih dari <strong>30 hari</strong> sejak tanggal selesai bukan lagi menjadi tanggung jawab ASMA Laundry apabila terjadi kehilangan atau kerusakan penyimpanan.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#tnc4">
+                  4. Aturan Pembayaran di Muka (Express &amp; Super Express)
+                </button>
+              </h3>
+              <div id="tnc4" class="accordion-collapse collapse" data-bs-parent="#tncAccordion">
+                <div class="accordion-body text-secondary small">
+                  Untuk layanan prioritas <strong>Express (24 Jam)</strong> dan <strong>Super Express (Kilat)</strong>, pelanggan wajib melakukan <strong>pembayaran penuh di muka</strong> saat order dikonfirmasi. Minimum berat untuk seluruh layanan Kiloan adalah <strong>3 Kg/nota</strong>.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#tnc5">
+                  5. Jadwal &amp; Ketentuan Antar-Jemput
+                </button>
+              </h3>
+              <div id="tnc5" class="accordion-collapse collapse" data-bs-parent="#tncAccordion">
+                <div class="accordion-body text-secondary small">
+                  Layanan antar-jemput reguler beroperasi pada pukul <strong>16.00 – 19.30 WIB</strong> (kecuali layanan Express). Gratis ongkir berlaku untuk jarak <strong>&le; 2 km</strong> dengan berat cucian minimal <strong>4 kg</strong>; di bawah 4 kg dikenakan biaya Rp 5.000 (PP).
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer-asma py-5">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-md-6">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="brand-mark"><i class="bi bi-droplet-fill"></i></span>
+            <span class="fs-5 fw-bold text-white">ASMA Laundry</span>
+          </div>
+          <p class="small mb-2">#HappyLaundry - Bersih, Rapi, Wangi &amp; Tepat Waktu</p>
+          <p class="small mb-0 opacity-75">
+            Senin–Jumat: 07.00 – 20.00 WIB • Sabtu–Minggu: 09.00 – 20.00 WIB
+          </p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <p class="small mb-1">WhatsApp Resmi: <a href="https://wa.me/62895617210609" target="_blank" rel="noopener noreferrer" class="text-info text-decoration-none fw-bold">0895-6172-10609</a></p>
+          <p class="small mb-0 opacity-75">&copy; 2026 ASMA Laundry. Seluruh hak cipta dilindungi.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky WhatsApp FAB -->
+  <a
+    href="https://wa.me/62895617210609?text=Halo%20ASMA%20Laundry%2C%20saya%20ingin%20konsultasi%20atau%20memesan%20layanan%20laundry."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="wa-fab"
+    aria-label="Konsultasi dan Order via WhatsApp ASMA Laundry">
+    <i class="bi bi-whatsapp"></i>
+    <span>Order via WhatsApp</span>
+  </a>
+
+  <!-- Simulated Instant Payment Gateway Modal -->
+  <div class="modal fade" id="paymentModal" tabindex="-1" aria-labelledby="paymentModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 rounded-4 overflow-hidden">
+        <div class="modal-header bg-dark text-white border-0 py-3 px-4">
+          <div>
+            <h5 class="modal-title fw-bold" id="paymentModalLabel"><i class="bi bi-qr-code-scan me-2 text-info"></i>Pembayaran QRIS ASMA Laundry</h5>
+            <small class="opacity-75" id="payModalOrderDesc">Ringkasan Pembayaran</small>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="d-flex justify-content-between align-items-center p-3 rounded-3 bg-light border mb-4">
+            <div>
+              <small class="text-muted d-block">Total Tagihan</small>
+              <strong class="fs-4 text-primary" id="payModalTotal">Rp 28.000</strong>
+            </div>
+            <div class="text-end">
+              <small class="text-muted d-block">Batas Waktu Bayar</small>
+              <span class="badge bg-warning text-dark fs-6 font-monospace" id="payCountdown">14:59</span>
+            </div>
+          </div>
+
+          <!-- QRIS Only Payment Section -->
+          <div class="text-center" id="pane-qris">
+            <span class="badge bg-primary-subtle text-primary fw-bold px-3 py-2 rounded-pill mb-2">
+              <i class="bi bi-qr-code-scan me-1"></i> Metode Pembayaran: QRIS
+            </span>
+            <p class="small text-secondary mb-3">
+              Scan kode QRIS resmi di bawah ini menggunakan aplikasi mobile banking atau e-wallet pilihan Anda.
+            </p>
+            <div class="qris-box mb-3">
+              <img
+                src="assets/qris-asma-laundry.jpg"
+                alt="QRIS Resmi ASMA Laundry dan Aisyah Barber (NMID ID1026533141788)"
+                class="qris-photo img-fluid rounded-3"
+              />
+              <div class="fw-bold small text-dark mt-2">-ASMA LAUNDRY DAN AISYAH BARBER-</div>
+              <div class="small text-muted">NMID: ID1026533141788 • A01</div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer border-0 px-4 pb-4 pt-0">
+          <button type="button" class="btn btn-light fw-semibold" data-bs-dismiss="modal">Batal</button>
+          <button type="button" id="btnSimulatePaySuccess" class="btn btn-success fw-bold px-4 py-2">
+            <i class="bi bi-check2-circle me-1"></i> Simulasi Pembayaran Berhasil
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- App Data & Logic -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
