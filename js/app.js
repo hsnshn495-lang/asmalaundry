@@ -2,12 +2,15 @@
   "use strict";
 
   const DATA = window.ASMA_DATA;
+  const SUPABASE_CFG = window.ASMA_SUPABASE_CONFIG || {};
   const STORAGE_KEYS = {
     ORDERS: "asma_laundry_orders_v1",
     STAMPS: "asma_laundry_stamps_v1",
     COUNTER: "asma_laundry_receipt_seq_v1"
   };
 
+  let supabaseClient = null;
+  let supabaseReady = false;
   let activePromo = null;
   let pendingOrderDraft = null;
   let currentTrackedCode = "ASMA-101";
@@ -24,7 +27,112 @@
     return String(phone || "").replace(/\D/g, "");
   }
 
-  function getOrders() {
+  function updateDbBadge(state, detail) {
+    const badge = document.getElementById("dbConnectionBadge");
+    if (!badge) return;
+    if (state === "connected") {
+      badge.className = "badge bg-success-subtle text-success-emphasis rounded-pill px-3 py-2";
+      badge.innerHTML = '<i class="bi bi-cloud-check-fill me-1"></i>Terhubung ke Supabase';
+      badge.title = "Data tersimpan secara real-time di Supabase";
+    } else if (state === "error") {
+      badge.className = "badge bg-warning-subtle text-warning-emphasis rounded-pill px-3 py-2";
+      badge.innerHTML = '<i class="bi bi-exclamation-triangle-fill me-1"></i>Supabase Error (Mode Lokal)';
+      badge.title = detail || "Periksa URL, Anon Key, atau jalankan supabase/schema.sql";
+    } else {
+      badge.className = "badge bg-secondary-subtle text-secondary-emphasis rounded-pill px-3 py-2";
+      badge.innerHTML = '<i class="bi bi-hdd me-1"></i>Mode Lokal (Belum Config Supabase)';
+      badge.title = "Isi URL & Anon Key di js/supabase-config.js untuk mengaktifkan Supabase";
+    }
+  }
+
+  async function initSupabase() {
+    const url = String(SUPABASE_CFG.url || "").trim();
+    const anonKey = String(SUPABASE_CFG.anonKey || "").trim();
+
+    if (!url || !anonKey || !window.supabase || typeof window.supabase.createClient !== "function") {
+      supabaseClient = null;
+      supabaseReady = false;
+      updateDbBadge("local");
+      return false;
+    }
+
+    try {
+      supabaseClient = window.supabase.createClient(url, anonKey);
+      const { error } = await supabaseClient
+        .from("orders")
+        .select("receipt_code", { count: "exact", head: true });
+
+      if (error) {
+        console.warn("Supabase connection check failed:", error.message);
+        supabaseReady = false;
+        updateDbBadge("error", error.message);
+        return false;
+      }
+
+      supabaseReady = true;
+      updateDbBadge("connected");
+      return true;
+    } catch (err) {
+      console.warn("Supabase initialization error:", err);
+      supabaseReady = false;
+      updateDbBadge("error", err && err.message ? err.message : "Koneksi gagal");
+      return false;
+    }
+  }
+
+  function mapRowToOrder(row) {
+    return {
+      receiptCode: row.receipt_code,
+      customerName: row.customer_name,
+      phone: row.phone,
+      address: row.address,
+      serviceId: row.service_id,
+      serviceName: row.service_name,
+      qty: Number(row.qty),
+      unit: row.unit,
+      addonsText: row.addons_text || "Tidak ada",
+      distance: row.distance || "lte2",
+      deliveryFee: Number(row.delivery_fee || 0),
+      total: Number(row.total || 0),
+      paymentMethod: row.payment_method || "QRIS",
+      paymentStatus: row.payment_status || "Lunas",
+      orderSource: row.order_source || "website",
+      notes: row.notes || "",
+      statusIndex: Number(row.status_index || 0),
+      pickupDate: row.pickup_date || "",
+      pickupSlot: row.pickup_slot || "",
+      loyaltyClaimed: Boolean(row.loyalty_claimed),
+      createdAt: row.created_at_label || row.created_at || ""
+    };
+  }
+
+  function mapOrderToRow(order) {
+    return {
+      receipt_code: order.receiptCode,
+      customer_name: order.customerName,
+      phone: order.phone,
+      address: order.address,
+      service_id: order.serviceId,
+      service_name: order.serviceName,
+      qty: Number(order.qty),
+      unit: order.unit,
+      addons_text: order.addonsText || "Tidak ada",
+      distance: order.distance || "lte2",
+      delivery_fee: Number(order.deliveryFee || 0),
+      total: Number(order.total || 0),
+      payment_method: order.paymentMethod || "QRIS",
+      payment_status: order.paymentStatus || "Lunas",
+      order_source: order.orderSource || "website",
+      notes: order.notes || "",
+      status_index: Number(order.statusIndex || 0),
+      pickup_date: order.pickupDate || null,
+      pickup_slot: order.pickupSlot || "",
+      loyalty_claimed: Boolean(order.loyaltyClaimed),
+      created_at_label: order.createdAt || ""
+    };
+  }
+
+  function getLocalOrders() {
     try {
       const raw = localStorage.getItem(STORAGE_KEYS.ORDERS);
       if (raw) {
@@ -38,8 +146,252 @@
     return [...DATA.seedOrders];
   }
 
-  function saveOrders(orders) {
+  function saveLocalOrders(orders) {
     localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(orders));
+  }
+
+  async function fetchOrders() {
+    if (supabaseReady && supabaseClient) {
+      const { data, error } = await supabaseClient
+        .from("orders")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      if (!error && Array.isArray(data)) {
+        const mapped = data.map(mapRowToOrder);
+        if (mapped.length > 0) {
+          saveLocalOrders(mapped);
+          return mapped;
+        }
+      } else if (error) {
+        console.warn("Supabase fetchOrders error:", error.message);
+      }
+    }
+    return getLocalOrders();
+  }
+
+  async function persistNewOrder(order) {
+    const localOrders = getLocalOrders();
+    localOrders.unshift(order);
+    saveLocalOrders(localOrders);
+
+    if (supabaseReady && supabaseClient) {
+      const { error } = await supabaseClient.from("orders").insert([mapOrderToRow(order)]);
+      if (error) {
+        console.warn("Supabase insert order error:", error.message);
+        updateDbBadge("error", error.message);
+      }
+    }
+  }
+
+  async function persistOrderStatus(receiptCode, nextStatusIndex) {
+    const localOrders = getLocalOrders();
+    const idx = localOrders.findIndex((o) => o.receiptCode === receiptCode);
+    if (idx !== -1) {
+      localOrders[idx].statusIndex = nextStatusIndex;
+      saveLocalOrders(localOrders);
+    }
+
+    if (supabaseReady && supabaseClient) {
+      const { error } = await supabaseClient
+        .from("orders")
+        .update({ status_index: nextStatusIndex })
+        .eq("receipt_code", receiptCode);
+      if (error) {
+        console.warn("Supabase update status error:", error.message);
+      }
+    }
+  }
+
+  async function fetchLoyaltyStamps() {
+    if (supabaseReady && supabaseClient) {
+      const { data, error } = await supabaseClient
+        .from("loyalty_members")
+        .select("stamps")
+        .eq("phone", "default")
+        .maybeSingle();
+
+      if (!error && data && typeof data.stamps === "number") {
+        const clamped = Math.max(0, Math.min(5, data.stamps));
+        localStorage.setItem(STORAGE_KEYS.STAMPS, String(clamped));
+        return clamped;
+      }
+    }
+
+    const rawStamps = localStorage.getItem(STORAGE_KEYS.STAMPS);
+    let stamps = rawStamps === null ? 2 : Number(rawStamps);
+    if (!Number.isFinite(stamps) || stamps < 0) stamps = 2;
+    if (rawStamps === null) localStorage.setItem(STORAGE_KEYS.STAMPS, String(stamps));
+    return Math.min(5, stamps);
+  }
+
+  async function persistLoyaltyStamps(stamps, customerName) {
+    const clamped = Math.max(0, Math.min(5, Number(stamps) || 0));
+    localStorage.setItem(STORAGE_KEYS.STAMPS, String(clamped));
+
+    if (supabaseReady && supabaseClient) {
+      const { error } = await supabaseClient.from("loyalty_members").upsert(
+        {
+          phone: "default",
+          customer_name: customerName || "Member Demo ASMA",
+          stamps: clamped,
+          updated_at: new Date().toISOString()
+        },
+        { onConflict: "phone" }
+      );
+      if (error) {
+        console.warn("Supabase upsert loyalty error:", error.message);
+      }
+    }
+    return clamped;
+  }
+
+  async function syncRemoteCatalogPromosAndSettings() {
+    if (!supabaseReady || !supabaseClient) return;
+
+    try {
+      // 1. Sync Services
+      const { data: svcRows, error: svcErr } = await supabaseClient
+        .from("services")
+        .select("*")
+        .eq("is_active", true)
+        .order("sort_order", { ascending: true });
+
+      if (!svcErr && Array.isArray(svcRows) && svcRows.length > 0) {
+        const nextServices = {};
+        const kiloanOpts = [];
+        const satuanOpts = [];
+        svcRows.forEach((r) => {
+          const svc = {
+            id: r.id,
+            category: r.category,
+            label: r.name,
+            shortLabel: r.short_name,
+            price: Number(r.price),
+            unit: r.unit,
+            minQty: Number(r.min_qty || 1),
+            duration: r.duration,
+            prepaidRequired: Boolean(r.prepaid_required)
+          };
+          nextServices[svc.id] = svc;
+          const optHtml = `<option value="${svc.id}">${svc.label} (${formatIDR(svc.price)}/${svc.unit})</option>`;
+          if (svc.category === "kiloan") kiloanOpts.push(optHtml);
+          else satuanOpts.push(optHtml);
+        });
+        DATA.services = nextServices;
+
+        const groupedHtml = `
+          ${kiloanOpts.length ? `<optgroup label="Layanan Kiloan">${kiloanOpts.join("")}</optgroup>` : ""}
+          ${satuanOpts.length ? `<optgroup label="Layanan Satuan">${satuanOpts.join("")}</optgroup>` : ""}
+        `;
+        ["calcService", "bookService"].forEach((id) => {
+          const sel = document.getElementById(id);
+          if (!sel) return;
+          const prev = sel.value;
+          sel.innerHTML = groupedHtml;
+          if (nextServices[prev]) sel.value = prev;
+          sel.dispatchEvent(new Event("change"));
+        });
+
+        const dynSection = document.getElementById("dynamicServicesSection");
+        const dynList = document.getElementById("dynamicServicesList");
+        if (dynSection && dynList) {
+          dynSection.classList.remove("d-none");
+          dynList.innerHTML = svcRows
+            .map(
+              (r) => `
+              <div class="col-md-6">
+                <div class="price-item-row">
+                  <div>
+                    <div class="fw-semibold">${r.name}</div>
+                    <small class="text-muted">Estimasi: ${r.duration} • Min. ${r.min_qty} ${r.unit}</small>
+                  </div>
+                  <span class="price-amount">${formatIDR(r.price)}<small class="fw-normal text-muted">/${r.unit}</small></span>
+                </div>
+              </div>`
+            )
+            .join("");
+        }
+      }
+
+      // 2. Sync Promos
+      const { data: promoRows, error: promoErr } = await supabaseClient
+        .from("promos")
+        .select("*")
+        .eq("is_active", true);
+
+      if (!promoErr && Array.isArray(promoRows)) {
+        const nextPromos = {};
+        promoRows.forEach((p) => {
+          const code = String(p.code || "").toUpperCase();
+          nextPromos[code] = {
+            code,
+            discountType: p.discount_type || "percent",
+            discountPercent: p.discount_type === "percent" ? Number(p.discount_value) : 0,
+            discountValue: Number(p.discount_value),
+            description: p.description || ""
+          };
+        });
+        DATA.promoCodes = nextPromos;
+      }
+
+      // 3. Sync Site Settings
+      const { data: settingsRow, error: setErr } = await supabaseClient
+        .from("site_settings")
+        .select("*")
+        .eq("id", "main")
+        .maybeSingle();
+
+      if (!setErr && settingsRow) {
+        const waNum = String(settingsRow.whatsapp_number || "62895617210609").replace(/\D/g, "");
+        const taglineEl = document.getElementById("siteTaglineBadge");
+        if (taglineEl) taglineEl.innerHTML = `<i class="bi bi-stars"></i> ${settingsRow.tagline}`;
+        const weekdayEl = document.getElementById("siteWeekdayHours");
+        if (weekdayEl) weekdayEl.textContent = settingsRow.weekday_hours;
+        const weekendEl = document.getElementById("siteWeekendHours");
+        if (weekendEl) weekendEl.textContent = settingsRow.weekend_hours;
+        const pickupEl = document.getElementById("sitePickupWindow");
+        if (pickupEl) pickupEl.textContent = settingsRow.pickup_window;
+        const addrEl = document.getElementById("siteOutletAddress");
+        if (addrEl) addrEl.textContent = settingsRow.outlet_address;
+        const mapsBtn = document.getElementById("siteMapsBtn");
+        if (mapsBtn && settingsRow.maps_url) mapsBtn.href = settingsRow.maps_url;
+
+        const footerTag = document.getElementById("siteFooterTagline");
+        if (footerTag) footerTag.textContent = settingsRow.tagline;
+        const footerHours = document.getElementById("siteFooterHours");
+        if (footerHours) {
+          footerHours.textContent = `Senin–Jumat: ${settingsRow.weekday_hours} • Sabtu–Minggu: ${settingsRow.weekend_hours}`;
+        }
+        const footerWa = document.getElementById("siteFooterWaLink");
+        if (footerWa) {
+          footerWa.href = `https://wa.me/${waNum}`;
+          footerWa.textContent = settingsRow.whatsapp_display || waNum;
+        }
+        const heroWa = document.getElementById("siteHeroWaBtn");
+        if (heroWa) {
+          heroWa.href = `https://wa.me/${waNum}?text=Halo%20ASMA%20Laundry%2C%20saya%20ingin%20tanya%20lokasi%20dan%20layanan%20laundry.`;
+        }
+        const waFab = document.getElementById("waFabBtn");
+        if (waFab) {
+          waFab.href = `https://wa.me/${waNum}?text=Halo%20ASMA%20Laundry%2C%20saya%20ingin%20konsultasi%20atau%20memesan%20layanan%20laundry.`;
+        }
+
+        const banner = document.getElementById("sitePromoBanner");
+        const bannerText = document.getElementById("sitePromoBannerText");
+        if (banner && bannerText && settingsRow.promo_banner_enabled && settingsRow.promo_banner_text) {
+          bannerText.textContent = settingsRow.promo_banner_text;
+          banner.classList.remove("d-none");
+          banner.classList.add("d-flex");
+        }
+
+        if (typeof settingsRow.loyalty_reward_discount === "number") {
+          DATA.loyaltyRewardDiscount = settingsRow.loyalty_reward_discount;
+        }
+      }
+    } catch (err) {
+      console.warn("Optional admin tables sync skipped:", err);
+    }
   }
 
   function generateReceiptCode(orders) {
@@ -304,9 +656,15 @@
 
       const delivery = computeDeliveryFee(distance, est.isKiloan, est.effectiveQty);
 
-      const promoDiscount = activePromo
-        ? Math.round((est.subtotal * activePromo.discountPercent) / 100)
-        : 0;
+      let promoDiscount = 0;
+      if (activePromo) {
+        if (activePromo.discountType === "nominal") {
+          promoDiscount = Math.min(est.subtotal, Number(activePromo.discountValue || 0));
+        } else {
+          const pct = Number(activePromo.discountValue || activePromo.discountPercent || 0);
+          promoDiscount = Math.round((est.subtotal * pct) / 100);
+        }
+      }
       const loyaltyDiscount = claimLoyaltyCheck.checked ? DATA.loyaltyRewardDiscount : 0;
 
       const rawGrandTotal = est.subtotal + delivery.fee - promoDiscount - loyaltyDiscount;
@@ -446,52 +804,88 @@
       paymentModalInstance.show();
     });
 
-    document.getElementById("btnSimulatePaySuccess").addEventListener("click", () => {
+    const btnSimulatePaySuccess = document.getElementById("btnSimulatePaySuccess");
+    btnSimulatePaySuccess.addEventListener("click", async () => {
       if (!pendingOrderDraft) return;
 
-      const orders = getOrders();
-      const receiptCode = generateReceiptCode(orders);
-      const now = new Date();
-      const timestamp = now.toLocaleString("id-ID", {
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
-        hour: "2-digit",
-        minute: "2-digit"
-      });
+      const originalBtnHtml = btnSimulatePaySuccess.innerHTML;
+      btnSimulatePaySuccess.disabled = true;
+      btnSimulatePaySuccess.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Menyimpan...';
 
-      const newOrder = {
-        ...pendingOrderDraft,
-        receiptCode,
-        paymentMethod: selectedPaymentMethod,
-        statusIndex: 0,
-        createdAt: `${timestamp} WIB`
-      };
+      try {
+        const orders = await fetchOrders();
+        const receiptCode = generateReceiptCode(orders);
+        const now = new Date();
+        const timestamp = now.toLocaleString("id-ID", {
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit"
+        });
 
-      orders.unshift(newOrder);
-      saveOrders(orders);
+        const newOrder = {
+          ...pendingOrderDraft,
+          receiptCode,
+          paymentMethod: selectedPaymentMethod,
+          paymentStatus: "Lunas",
+          orderSource: "website",
+          notes: "",
+          statusIndex: 0,
+          createdAt: `${timestamp} WIB`
+        };
 
-      // Update loyalty stamp count
-      let currentStamps = Number(localStorage.getItem(STORAGE_KEYS.STAMPS) || 2);
-      if (pendingOrderDraft.loyaltyClaimed) {
-        currentStamps = 0;
-      } else {
-        currentStamps = Math.min(5, currentStamps + 1);
+        await persistNewOrder(newOrder);
+
+        // Also register/update customer CRM entry in loyalty_members by phone
+        if (supabaseReady && supabaseClient) {
+          const normPhone = normalizePhone(pendingOrderDraft.phone);
+          if (normPhone) {
+            const { data: existingCust } = await supabaseClient
+              .from("loyalty_members")
+              .select("stamps")
+              .eq("phone", normPhone)
+              .maybeSingle();
+            const prevStamps = existingCust && typeof existingCust.stamps === "number" ? existingCust.stamps : 0;
+            const nextCustStamps = pendingOrderDraft.loyaltyClaimed ? 0 : prevStamps + 1;
+            await supabaseClient.from("loyalty_members").upsert(
+              {
+                phone: normPhone,
+                customer_name: pendingOrderDraft.customerName,
+                address: pendingOrderDraft.address,
+                stamps: nextCustStamps,
+                updated_at: new Date().toISOString()
+              },
+              { onConflict: "phone" }
+            );
+          }
+        }
+
+        // Update loyalty stamp count
+        let currentStamps = await fetchLoyaltyStamps();
+        if (pendingOrderDraft.loyaltyClaimed) {
+          currentStamps = 0;
+        } else {
+          currentStamps = Math.min(5, currentStamps + 1);
+        }
+        await persistLoyaltyStamps(currentStamps, pendingOrderDraft.customerName);
+        await renderLoyaltyCard();
+
+        paymentModalInstance.hide();
+        generatedReceiptCode.textContent = receiptCode;
+        orderSuccessBanner.classList.remove("d-none");
+        form.classList.remove("was-validated");
+
+        // Preload in tracker
+        currentTrackedCode = receiptCode;
+        document.getElementById("trackingQuery").value = receiptCode;
+        await renderTrackingResult(receiptCode);
+
+        orderSuccessBanner.scrollIntoView({ behavior: "smooth", block: "center" });
+      } finally {
+        btnSimulatePaySuccess.disabled = false;
+        btnSimulatePaySuccess.innerHTML = originalBtnHtml;
       }
-      localStorage.setItem(STORAGE_KEYS.STAMPS, String(currentStamps));
-      renderLoyaltyCard();
-
-      paymentModalInstance.hide();
-      generatedReceiptCode.textContent = receiptCode;
-      orderSuccessBanner.classList.remove("d-none");
-      form.classList.remove("was-validated");
-
-      // Preload in tracker
-      currentTrackedCode = receiptCode;
-      document.getElementById("trackingQuery").value = receiptCode;
-      renderTrackingResult(receiptCode);
-
-      orderSuccessBanner.scrollIntoView({ behavior: "smooth", block: "center" });
     });
 
     btnTrackNewOrder.addEventListener("click", () => {
@@ -502,8 +896,8 @@
   }
 
   // ---------- 4. Live Order Tracking ----------
-  function renderTrackingResult(query) {
-    const orders = getOrders();
+  async function renderTrackingResult(query) {
+    const orders = await fetchOrders();
     const cleanQuery = String(query || "").trim();
     const upperQuery = cleanQuery.toUpperCase();
     const phoneQuery = normalizePhone(cleanQuery);
@@ -557,49 +951,46 @@
       .join("");
   }
 
-  function initTracking() {
+  async function initTracking() {
     const trackingForm = document.getElementById("trackingForm");
     const trackingQuery = document.getElementById("trackingQuery");
     const btnSimulateNextStep = document.getElementById("btnSimulateNextStep");
 
-    trackingForm.addEventListener("submit", (e) => {
+    trackingForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      renderTrackingResult(trackingQuery.value);
+      await renderTrackingResult(trackingQuery.value);
     });
 
     document.querySelectorAll(".demo-track-chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
+      chip.addEventListener("click", async () => {
         trackingQuery.value = chip.dataset.code;
-        renderTrackingResult(chip.dataset.code);
+        await renderTrackingResult(chip.dataset.code);
       });
     });
 
-    btnSimulateNextStep.addEventListener("click", () => {
-      const orders = getOrders();
-      const idx = orders.findIndex((o) => o.receiptCode === currentTrackedCode);
-      if (idx === -1) return;
+    btnSimulateNextStep.addEventListener("click", async () => {
+      btnSimulateNextStep.disabled = true;
+      try {
+        const orders = await fetchOrders();
+        const found = orders.find((o) => o.receiptCode === currentTrackedCode);
+        if (!found) return;
 
-      const currentStatus = Number(orders[idx].statusIndex || 0);
-      orders[idx].statusIndex = currentStatus >= 4 ? 0 : currentStatus + 1;
-      saveOrders(orders);
-      renderTrackingResult(currentTrackedCode);
+        const currentStatus = Number(found.statusIndex || 0);
+        const nextStatus = currentStatus >= DATA.trackingSteps.length - 1 ? 0 : currentStatus + 1;
+        await persistOrderStatus(currentTrackedCode, nextStatus);
+        await renderTrackingResult(currentTrackedCode);
+      } finally {
+        btnSimulateNextStep.disabled = false;
+      }
     });
 
     trackingQuery.value = "ASMA-101";
-    renderTrackingResult("ASMA-101");
+    await renderTrackingResult("ASMA-101");
   }
 
   // ---------- 5. Loyalty Stamp Card ----------
-  function renderLoyaltyCard() {
-    const rawStamps = localStorage.getItem(STORAGE_KEYS.STAMPS);
-    let stamps = rawStamps === null ? 2 : Number(rawStamps);
-    if (!Number.isFinite(stamps) || stamps < 0) {
-      stamps = 2;
-    }
-    if (rawStamps === null) {
-      localStorage.setItem(STORAGE_KEYS.STAMPS, String(stamps));
-    }
-    stamps = Math.min(5, stamps);
+  async function renderLoyaltyCard() {
+    const stamps = await fetchLoyaltyStamps();
 
     const grid = document.getElementById("loyaltyStampGrid");
     const statusText = document.getElementById("loyaltyStatusText");
@@ -621,29 +1012,31 @@
     }
   }
 
-  function initLoyalty() {
-    renderLoyaltyCard();
+  async function initLoyalty() {
+    await renderLoyaltyCard();
 
-    document.getElementById("btnAddStampDemo").addEventListener("click", () => {
-      const current = Number(localStorage.getItem(STORAGE_KEYS.STAMPS) || 0);
+    document.getElementById("btnAddStampDemo").addEventListener("click", async () => {
+      const current = await fetchLoyaltyStamps();
       const next = current >= 5 ? 5 : current + 1;
-      localStorage.setItem(STORAGE_KEYS.STAMPS, String(next));
-      renderLoyaltyCard();
+      await persistLoyaltyStamps(next);
+      await renderLoyaltyCard();
     });
 
-    document.getElementById("btnResetStampDemo").addEventListener("click", () => {
-      localStorage.setItem(STORAGE_KEYS.STAMPS, "0");
-      renderLoyaltyCard();
+    document.getElementById("btnResetStampDemo").addEventListener("click", async () => {
+      await persistLoyaltyStamps(0);
+      await renderLoyaltyCard();
     });
   }
 
   // ---------- Initialize App ----------
-  document.addEventListener("DOMContentLoaded", () => {
-    getOrders(); // Seed initial demo receipts if empty
+  document.addEventListener("DOMContentLoaded", async () => {
+    getLocalOrders(); // Seed initial demo receipts locally if empty
     initNavbar();
     initCalculator();
     initBookingAndPayment();
-    initTracking();
-    initLoyalty();
+    await initSupabase();
+    await syncRemoteCatalogPromosAndSettings();
+    await initTracking();
+    await initLoyalty();
   });
 })();

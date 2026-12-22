@@ -155,19 +155,78 @@ window.ASMA_DATA = {
   promoCodes: {
     HEMAT10: {
       code: "HEMAT10",
+      discountType: "percent",
       discountPercent: 10,
-      description: "Diskon 10% total biaya layanan"
+      discountValue: 10,
+      description: "Diskon 10% total biaya layanan",
+      isActive: true
+    },
+    AKHIRBULAN: {
+      code: "AKHIRBULAN",
+      discountType: "nominal",
+      discountPercent: 0,
+      discountValue: 5000,
+      description: "Potongan Rp 5.000 promo Akhir Bulan",
+      isActive: true
     }
   },
 
   loyaltyRewardDiscount: 7000, // Gratis 1 Kg Reguler Cuci + Setrika
 
   trackingSteps: [
-    { key: 0, label: "Diterima", icon: "bi-clipboard-check", desc: "Order diterima & ditimbang" },
-    { key: 1, label: "Dicuci", icon: "bi-droplet-half", desc: "Proses pencucian & pewangi higienis" },
-    { key: 2, label: "Dijemur", icon: "bi-sun", desc: "Pengeringan optimal bebas apek" },
-    { key: 3, label: "Disetrika", icon: "bi-stars", desc: "Setrika uap rapi & lipat presisi" },
-    { key: 4, label: "Siap Diantar", icon: "bi-truck", desc: "Selesai & siap diantar / diambil" }
+    { key: 0, label: "Diterima / Jemput", icon: "bi-clipboard-check", desc: "Menunggu jemput / diterima" },
+    { key: 1, label: "Dicuci", icon: "bi-droplet-half", desc: "Proses cuci & pewangi" },
+    { key: 2, label: "Dijemur", icon: "bi-sun", desc: "Pengeringan optimal" },
+    { key: 3, label: "Disetrika", icon: "bi-stars", desc: "Setrika uap & lipat" },
+    { key: 4, label: "Siap Diambil/Antar", icon: "bi-truck", desc: "Siap diambil atau diantar" },
+    { key: 5, label: "Selesai", icon: "bi-patch-check-fill", desc: "Pesanan telah selesai" }
+  ],
+
+  defaultSiteSettings: {
+    id: "main",
+    brandName: "ASMA Laundry",
+    tagline: "#HappyLaundry - Bersih, Rapi, Wangi & Tepat Waktu",
+    weekdayHours: "07.00 – 20.00 WIB",
+    weekendHours: "09.00 – 20.00 WIB",
+    pickupWindow: "16.00 – 19.30 WIB (Kecuali layanan Express)",
+    whatsappNumber: "62895617210609",
+    whatsappDisplay: "0895-6172-10609",
+    outletAddress: "Outlet Resmi ASMA Laundry",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=ASMA+Laundry",
+    promoBannerEnabled: false,
+    promoBannerText: "Promo Akhir Bulan! Gunakan kode AKHIRBULAN untuk potongan Rp 5.000 atau HEMAT10 untuk diskon 10%.",
+    loyaltyTarget: 5,
+    loyaltyRewardDiscount: 7000
+  },
+
+  defaultStaffAccounts: [
+    {
+      id: 1,
+      username: "owner",
+      fullName: "Owner ASMA Laundry",
+      role: "owner",
+      phone: "0895617210609",
+      passwordHash: "c9cacf010028694d56492f087a2d2be10db0ba43e2f4c232d1c85a7fa09b8007",
+      isActive: true
+    },
+    {
+      id: 2,
+      username: "kasir",
+      fullName: "Kasir Outlet ASMA",
+      role: "kasir",
+      phone: "081200000001",
+      passwordHash: "02324b4b2271839c0a56e6bcf20456f6bba820f684acde1220acfe03d47b59bb",
+      isActive: true
+    },
+    {
+      id: 3,
+      username: "kurir",
+      fullName: "Kurir Antar-Jemput",
+      role: "kurir",
+      phone: "081200000002",
+      passwordHash: "c6014949ec52df013e9666c01166d92cbebeedbe79e0d90a65b134216a3fb55a",
+      isActive: true
+    }
   ],
 
   seedOrders: [
@@ -185,6 +244,9 @@ window.ASMA_DATA = {
       deliveryFee: 0,
       total: 37000,
       paymentMethod: "QRIS",
+      paymentStatus: "Lunas",
+      orderSource: "website",
+      notes: "",
       statusIndex: 2,
       pickupDate: "2026-12-03",
       pickupSlot: "16.00 – 17.30 WIB",
@@ -204,6 +266,9 @@ window.ASMA_DATA = {
       deliveryFee: 5000,
       total: 43000,
       paymentMethod: "QRIS",
+      paymentStatus: "Lunas",
+      orderSource: "website",
+      notes: "",
       statusIndex: 4,
       pickupDate: "2026-12-03",
       pickupSlot: "Express (Fleksibel)",

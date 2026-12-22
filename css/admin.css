@@ -1,0 +1,237 @@
+:root {
+  --navy-950: #091120;
+  --navy-900: #0f172a;
+  --navy-800: #1e293b;
+  --sky-50: #f0f9ff;
+  --sky-100: #e0f2fe;
+  --sky-500: #0ea5e9;
+  --sky-600: #0284c7;
+  --slate-200: #e2e8f0;
+  --slate-500: #64748b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: #f1f5f9;
+  color: var(--navy-800);
+}
+
+/* Login View */
+.login-wrapper {
+  min-height: 100vh;
+  background: radial-gradient(circle at top right, rgba(14, 165, 233, 0.22), transparent 45%),
+              linear-gradient(160deg, var(--navy-950) 0%, var(--navy-900) 60%, #0c4a6e 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  background: #ffffff;
+  border-radius: 1.35rem;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+.brand-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--sky-500), var(--sky-600));
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+}
+
+/* Admin Shell Layout */
+.admin-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.admin-sidebar {
+  width: 268px;
+  background: var(--navy-900);
+  color: #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  z-index: 1030;
+}
+
+.sidebar-nav .nav-link {
+  color: #94a3b8;
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 0.72rem 1rem;
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.25rem;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.sidebar-nav .nav-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.sidebar-nav .nav-link.active {
+  background: linear-gradient(135deg, var(--sky-500), var(--sky-600));
+  color: #ffffff;
+  box-shadow: 0 8px 18px rgba(14, 165, 233, 0.28);
+}
+
+.admin-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-topbar {
+  background: #ffffff;
+  border-bottom: 1px solid var(--slate-200);
+  padding: 0.85rem 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
+.admin-content {
+  padding: 1.5rem;
+  flex: 1;
+}
+
+/* KPI & Surface Cards */
+.kpi-card {
+  background: #ffffff;
+  border: 1px solid var(--slate-200);
+  border-radius: 1rem;
+  padding: 1.15rem 1.25rem;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  height: 100%;
+}
+
+.kpi-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.panel-card {
+  background: #ffffff;
+  border: 1px solid var(--slate-200);
+  border-radius: 1rem;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.table > :not(caption) > * > * {
+  vertical-align: middle;
+}
+
+/* Status distribution bar */
+.status-bar-track {
+  height: 10px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.status-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+/* Thermal Receipt Preview */
+.thermal-receipt {
+  width: 100%;
+  max-width: 310px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1px dashed #94a3b8;
+  padding: 1rem;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #000000;
+}
+
+.thermal-divider {
+  border-top: 1px dashed #64748b;
+  margin: 8px 0;
+}
+
+/* Print Handling: Thermal Receipt OR Monthly Finance Report */
+#printAreaContainer {
+  display: none;
+}
+
+@media print {
+  body.printing-receipt > *:not(#printAreaContainer),
+  body.printing-report > *:not(#printAreaContainer) {
+    display: none !important;
+  }
+
+  body.printing-receipt #printAreaContainer,
+  body.printing-report #printAreaContainer {
+    display: block !important;
+  }
+
+  body.printing-receipt .thermal-receipt {
+    border: none;
+    max-width: 72mm;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body.printing-report #printAreaContainer {
+    padding: 10mm;
+    font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+    color: #000;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .admin-sidebar {
+    position: fixed;
+    left: -280px;
+    transition: left 0.25s ease;
+  }
+
+  .admin-sidebar.open {
+    left: 0;
+  }
+
+  .sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.5);
+    z-index: 1025;
+  }
+
+  .sidebar-backdrop.show {
+    display: block;
+  }
+}

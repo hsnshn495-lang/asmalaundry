@@ -356,8 +356,8 @@ body {
 /* 5-Step Progress Tracker */
 .tracker-steps {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 0.5rem;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.45rem;
   position: relative;
   margin-top: 1.5rem;
 }
